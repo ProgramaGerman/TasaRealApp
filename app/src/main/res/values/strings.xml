@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">Tasa Real</string>
+    <string name="app_subtitle">Monitor offline y bajo consumo</string>
+
+    <!-- Navigation -->
+    <string name="nav_rates">Tasas</string>
+    <string name="nav_calculator">Calculadora</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Status Badges -->
+    <string name="status_online">En línea</string>
+    <string name="status_offline_cache">Caché offline</string>
+    <string name="status_eco_mode">Modo Eco</string>
+    <string name="status_syncing">Sincronizando…</string>
+    <string name="status_wifi_blocked">Esperando Wi-Fi</string>
+
+    <!-- Actions -->
+    <string name="action_refresh">Actualizar tasas</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_copied">Copiado al portapapeles</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_saved">Conversión guardada</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_swap">Invertir monedas</string>
+    <string name="action_use_rate">Calcular</string>
+    <string name="action_open_web">Abrir tasa-real.vercel.app</string>
+    <string name="action_clear_cache">Limpiar historial en caché</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_sync_now">Sincronizar ahora</string>
+    <string name="action_sync_history">Descargar historial</string>
+    <string name="action_set_manual_rate">Ingresar tasa manual</string>
+
+    <!-- Rates Screen -->
+    <string name="rates_primary_label">Referencia principal</string>
+    <string name="rates_spread_title">Brecha cambiaria</string>
+    <string name="rates_spread_subtitle">Diferencia entre Dólar BCV y Paralelo</string>
+    <string name="rates_average_label">Promedio</string>
+    <string name="rates_all_title">Otras referencias</string>
+    <string name="rates_offline_banner">Mostrando datos guardados sin conexión</string>
+    <string name="rates_empty_title">Sin tasas guardadas aún</string>
+    <string name="rates_empty_body">Conéctate a internet para descargar las cotizaciones oficiales y guardarlas localmente, o configura una tasa manual para trabajar offline desde ya.</string>
+    <string name="rates_bcv_name">Dólar BCV</string>
+    <string name="rates_parallel_name">Dólar Paralelo</string>
+    <string name="rates_eur_bcv_name">Euro BCV</string>
+    <string name="rates_eur_parallel_name">Euro Paralelo</string>
+    <string name="rates_average_name">Tasa Promedio</string>
+    <string name="rates_manual_name">Tasa Manual</string>
+    <string name="rates_source_bcv">Oficial · BCV</string>
+    <string name="rates_source_parallel">Mercado · Ref. P2P</string>
+    <string name="rates_source_average">Media BCV / Paralelo</string>
+    <string name="rates_source_manual">Personalizada · Local</string>
+    <string name="rates_no_connection_error">Sin conexión. Se conservan las últimas tasas guardadas.</string>
+    <string name="rates_wifi_only_notice">Sincronización pausada: el modo "Solo Wi-Fi" está activo.</string>
+    <string name="rates_throttled_notice">Caché reciente. Usa actualizar para forzar consulta.</string>
+
+    <!-- Calculator Screen -->
+    <string name="calc_title">Calculadora offline</string>
+    <string name="calc_compare_title">Comparativa con otras tasas</string>
+    <string name="calc_from_label">Monto</string>
+    <string name="calc_result_label">Equivalente</string>
+    <string name="calc_rate_applied">Tasa aplicada</string>
+    <string name="calc_no_rate">Sin tasa disponible para esta referencia. Sincroniza o define una tasa manual.</string>
+    <string name="calc_share_header">Cotización · Tasa Real</string>
+    <string name="calc_backspace_desc">Borrar último dígito</string>
+    <string name="calc_clear_desc">Limpiar monto</string>
+
+    <!-- History Screen -->
+    <string name="history_title">Historial y registros</string>
+    <string name="history_tab_chart">Tendencia</string>
+    <string name="history_tab_saved">Guardados</string>
+    <string name="history_empty_chart_title">Sin histórico descargado</string>
+    <string name="history_empty_chart_body">Descarga la serie histórica de DolarApi una sola vez; quedará guardada en tu teléfono para consultarla sin datos ni batería extra.</string>
+    <string name="history_empty_saved_title">No hay conversiones guardadas</string>
+    <string name="history_empty_saved_body">Usa el botón Guardar en la Calculadora para conservar tus cálculos frecuentes offline.</string>
+    <string name="history_stat_min">Mínimo</string>
+    <string name="history_stat_max">Máximo</string>
+    <string name="history_stat_change">Variación</string>
+    <string name="history_stat_avg_spread">Brecha media</string>
+    <string name="history_legend_official">BCV Oficial</string>
+    <string name="history_legend_parallel">Paralelo</string>
+    <string name="history_eco_skipped">En Modo Eco el historial no se descarga automáticamente. Toca para actualizar manualmente.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Ajustes y energía</string>
+    <string name="settings_section_power">Bajo consumo y datos</string>
+    <string name="settings_eco_title">Modo Ultra Ahorro</string>
+    <string name="settings_eco_desc">Desactiva animaciones y evita descargar el historial automáticamente.</string>
+    <string name="settings_wifi_title">Solo sincronizar con Wi-Fi</string>
+    <string name="settings_wifi_desc">Ahorra datos móviles bloqueando consultas automáticas en red celular.</string>
+    <string name="settings_interval_title">Caché mínima entre consultas</string>
+    <string name="settings_interval_manual">Solo manual</string>
+    <string name="settings_theme_title">Apariencia</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_oled">OLED Negro</string>
+    <string name="settings_section_display">Preferencias de lectura</string>
+    <string name="settings_default_rate_title">Tasa principal al abrir</string>
+    <string name="settings_decimals_title">Decimales visibles</string>
+    <string name="settings_section_manual">Tasa manual offline</string>
+    <string name="settings_manual_desc">Útil para precios de comercio o referencias P2P cuando no tienes conexión.</string>
+    <string name="settings_manual_hint">Ej. 52.50</string>
+    <string name="settings_manual_save">Guardar tasa</string>
+    <string name="settings_manual_saved">Tasa manual guardada</string>
+    <string name="settings_manual_clear">Quitar</string>
+    <string name="settings_section_cache">Estado del caché local</string>
+    <string name="settings_cache_rates">Tasas guardadas</string>
+    <string name="settings_cache_history">Puntos históricos</string>
+    <string name="settings_cache_conversions">Conversiones guardadas</string>
+    <string name="settings_cache_last_sync">Última sincronización</string>
+    <string name="settings_cache_never">Nunca</string>
+    <string name="settings_cache_cleared">Historial en caché limpiado</string>
+    <string name="settings_section_web">Versión web</string>
+    <string name="settings_web_desc">Abre la aplicación web original tasa-real.vercel.app en tu navegador sin consumir memoria en segundo plano.</string>
+    <string name="settings_attribution">Datos públicos vía ve.dolarapi.com · Almacenamiento local Room SQLite</string>
+</resources>

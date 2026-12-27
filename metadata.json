@@ -1,0 +1,6 @@
+{
+  "name": "Tasa Real",
+  "description": "Monitor y calculadora de tasas de cambio en Venezuela (BCV, Euro, Paralelo) optimizada para bajo consumo y uso offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
