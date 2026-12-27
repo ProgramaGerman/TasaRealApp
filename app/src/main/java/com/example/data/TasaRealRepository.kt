@@ -11,6 +11,7 @@ import com.example.data.remote.DolarApiHistoryDto
 import com.example.data.remote.DolarApiQuoteDto
 import com.example.data.remote.DolarApiService
 import com.example.data.remote.NetworkMonitor
+import com.example.data.remote.TasaRealWebQuoteDto
 import com.example.domain.AppPreferences
 import com.example.domain.HistoryPoint
 import com.example.domain.NetworkStatus
@@ -119,8 +120,9 @@ class TasaRealRepository(
       var historyUpdated = false
 
       coroutineScope {
-        val dolaresDeferred = async { runCatching { api.getDolares() } }
-        val eurosDeferred = async { runCatching { api.getEuros() } }
+        // La API web publica la tasa oficial directa del BCV (evita el retraso de DolarApi),
+        // con el paralelo ya resuelto. Si falla, se usa DolarApi como respaldo.
+        val webDeferred = async { runCatching { api.getWebRates() } }
         val offHistDeferred = if (shouldFetchHistory) {
           async { runCatching { api.getOfficialHistory() } }
         } else null
@@ -128,19 +130,26 @@ class TasaRealRepository(
           async { runCatching { api.getParallelHistory() } }
         } else null
 
-        val dolaresRes = dolaresDeferred.await()
-        val eurosRes = eurosDeferred.await()
-
-        dolaresRes.getOrNull()?.forEach { dto ->
-          dto.toEntity(prefix = "usd", nowMillis = now)?.let { entities.add(it) }
-        }
-        eurosRes.getOrNull()?.forEach { dto ->
-          dto.toEntity(prefix = "eur", nowMillis = now)?.let { entities.add(it) }
+        val webRes = webDeferred.await()
+        val webQuotes = webRes.getOrNull()?.data?.quotes.orEmpty()
+        if (webRes.getOrNull()?.success == true) {
+          entities.addAll(webQuotes.mapNotNull { it.toEntity(nowMillis = now) })
         }
 
         if (entities.isEmpty()) {
-          val error = dolaresRes.exceptionOrNull() ?: eurosRes.exceptionOrNull()
-          throw error ?: IOException("Respuesta vacía del servidor")
+          val dolaresRes = runCatching { api.getDolares() }
+          val eurosRes = runCatching { api.getEuros() }
+          dolaresRes.getOrNull()?.forEach { dto ->
+            dto.toEntity(prefix = "usd", nowMillis = now)?.let { entities.add(it) }
+          }
+          eurosRes.getOrNull()?.forEach { dto ->
+            dto.toEntity(prefix = "eur", nowMillis = now)?.let { entities.add(it) }
+          }
+          if (entities.isEmpty()) {
+            val error = webRes.exceptionOrNull() ?: dolaresRes.exceptionOrNull()
+              ?: eurosRes.exceptionOrNull()
+            throw error ?: IOException("Respuesta vacía del servidor")
+          }
         }
 
         rateDao.upsertAll(entities)
@@ -209,6 +218,22 @@ class TasaRealRepository(
   suspend fun setDefaultRateKey(key: RateKey) = preferencesRepo.setDefaultRateKey(key)
   suspend fun setDecimals(decimals: Int) = preferencesRepo.setDecimals(decimals)
   suspend fun setManualRate(rate: Double?) = preferencesRepo.setManualRate(rate)
+
+  private fun TasaRealWebQuoteDto.toEntity(nowMillis: Long): ExchangeRateEntity? {
+    val key = key ?: return null
+    val value = rate?.takeIf { it > 0.0 } ?: return null
+    return ExchangeRateEntity(
+      key = key,
+      displayName = displayName ?: key,
+      sourceLabel = sourceLabel ?: "",
+      currencyCode = currencyCode ?: "USD",
+      rate = value,
+      buy = null,
+      sell = null,
+      updatedAtIso = updatedAtIso ?: "",
+      fetchedAtMillis = nowMillis,
+    )
+  }
 
   private fun DolarApiQuoteDto.toEntity(prefix: String, nowMillis: Long): ExchangeRateEntity? {
     val sourceRaw = (fuente ?: nombre ?: return null).lowercase(Locale.ROOT)
